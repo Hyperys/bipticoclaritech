@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLARITECH - Tecnología del Agua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --color-bg-page: #f0f4f8;
+      --color-navy: #1a3a5c;
+      --color-blue-mid: #2a6496;
+      --color-blue-light: #5ba3c9;
+      --color-greca: #1a3a5c;
+      --color-cta-bg: #dbeef7;
+      --color-cta-text: #1a6fa8;
+      --color-card-bg: #ffffff;
+      --color-bg-outer: radial-gradient(ellipse at center, #1a3a5c 0%, #0d2035 60%, #060f1a 100%);
+      --page-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.4);
+      --page-w: 520px;
+      --page-h: 720px;
+      --font-geometric: "Montserrat", "Century Gothic", "Avenir Next", Arial, sans-serif;
+      font-family: var(--font-geometric);
+      color: var(--color-navy);
+      background: #0d2035;
+    }
+
+    /* ============================================================
+       ██ CONFIGURACIÓN DE IMÁGENES — EDITA SOLO ESTE BLOQUE ██
+       Propiedades disponibles por imagen:
+       · src       → pon la ruta de tu archivo en el HTML
+       · width     → tamaño horizontal
+       · opacity   → transparencia (0.0 invisible → 1.0 sólido)
+       · top/left  → posición (valores negativos también válidos)
+       · transform → scale(1.0) para zoom, rotate(0deg) para rotación
+       ============================================================ */
+
+    .img-logo-portada {
+      width: 140px;
+      height: auto;
+      opacity: 1.0;
+      position: relative;
+      top: 0px;
+      left: 0px;
+      transform: scale(1.0);
+    }
+
+    .img-bg-portada {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.08;
+      /* sube para más visibilidad */
+      z-index: 0;
+      transform: scale(1.0);
+    }
+
+    .img-logo-small {
+      width: 90px;
+      height: auto;
+      opacity: 1.0;
+      position: relative;
+      top: 0px;
+      left: 0px;
+      transform: scale(1.0);
+    }
+
+    .img-logo-back {
+      width: 180px;
+      height: auto;
+      opacity: 1.0;
+      position: relative;
+      top: 0px;
+      left: 0px;
+      transform: scale(1.0);
+    }
+
+    .img-logo-watermark {
+      position: absolute;
+      width: 320px;
+      height: auto;
+      opacity: 0.07;
+      top: 50%;
+      right: -30px;
+      transform: translateY(-50%) scale(1.0);
+      z-index: 0;
+    }
+
+    .img-qr {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      opacity: 1.0;
+      position: relative;
+      top: 0px;
+      left: 0px;
+    }
+
+    .img-icon-chart {
+      width: 32px;
+      height: 32px;
+      opacity: 1.0;
+      flex-shrink: 0;
+    }
+
+    .img-icon-chip {
+      width: 32px;
+      height: 32px;
+      opacity: 1.0;
+      flex-shrink: 0;
+    }
+
+    .img-bg-slide3 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.09;
+      z-index: 0;
+      transform: scale(1.05);
+    }
+
+    .img-bg-slide4 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.09;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       FIN CONFIGURACIÓN DE IMÁGENES
+       ============================================================ */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at center, #1a3a5c 0%, #0d2035 60%, #060f1a 100%);
+      font-family: var(--font-geometric);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .stage {
+      position: relative;
+      width: min(100vw, 760px);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 80px 78px;
+    }
+
+    .diptico {
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      background: var(--color-bg-page);
+      border-radius: 2px;
+      box-shadow: var(--page-shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .diptico::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: inset 0 0 0 1px rgba(26, 58, 92, 0.05);
+    }
+
+    .diptico-page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--color-bg-page);
+      opacity: 0;
+      transform: translateX(30px);
+      pointer-events: none;
+      transition: opacity 350ms ease-out, transform 350ms ease-out;
+    }
+
+    .diptico-page.is-active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .diptico-page.enter-prev {
+      transform: translateX(-30px);
+    }
+
+    .diptico-page.leave-next {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    .diptico-page.leave-prev {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-bg {
+      pointer-events: none;
+    }
+
+    .configurable-img.is-missing {
+      visibility: hidden;
+    }
+
+    .greca-border {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 30px;
+      z-index: 4;
+      overflow: hidden;
+      color: var(--color-greca);
+      background: rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    .greca-border.left {
+      left: 0;
+      border-right: 1px solid rgba(26, 58, 92, 0.18);
+    }
+
+    .greca-border.right {
+      right: 0;
+      border-left: 1px solid rgba(26, 58, 92, 0.18);
+    }
+
+    .greca-border::after,
+    .separator-strip::after {
+      content: "";
+      position: absolute;
+      left: -40%;
+      right: -40%;
+      top: -35%;
+      height: 26%;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      mix-blend-mode: screen;
+      animation: shimmer-greca 10s ease-in-out infinite;
+    }
+
+    .greca-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes shimmer-greca {
+
+      0%,
+      70% {
+        transform: translateY(-20%);
+        opacity: 0;
+      }
+
+      78% {
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translateY(560%);
+        opacity: 0;
+      }
+    }
+
+    .cover-page .page-content {
+      align-items: center;
+      justify-content: center;
+      padding: 40px 48px 40px 70px;
+      text-align: center;
+    }
+
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wordmark {
+      margin: 0;
+      color: var(--color-navy);
+      font-size: 2.2rem;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .wordmark .clari {
+      color: var(--color-blue-mid);
+      font-weight: 700;
+    }
+
+    .wordmark .tech {
+      color: var(--color-navy);
+      font-weight: 800;
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      color: var(--color-navy);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .decor-line {
+      width: 60px;
+      height: 1px;
+      background: var(--color-blue-light);
+    }
+
+    .separator-page .page-content {
+      align-items: center;
+      justify-content: center;
+    }
+
+    .separator-unit {
+      position: relative;
+      width: 93px;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 30px 15px 30px;
+      justify-content: center;
+      align-items: stretch;
+      z-index: 2;
+    }
+
+    .separator-core {
+      background: var(--color-navy);
+      box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12), inset -1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .separator-strip {
+      position: relative;
+      overflow: hidden;
+      color: var(--color-greca);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .internal-one .page-content {
+      padding: 104px 36px 42px 72px;
+      justify-content: flex-start;
+      gap: 0;
+      text-align: left;
+    }
+
+    .challenge-block {
+      margin-bottom: 42px;
+    }
+
+    .solution-block {
+      margin-bottom: 28px;
+    }
+
+    .internal-two .page-content {
+      padding: 42px 60px 36px 30px;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 9px;
+    }
+
+    .section-badge {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #ffffff;
+      background: var(--color-blue-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 7px 16px rgba(91, 163, 201, 0.28);
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--color-navy);
+      font-size: 0.95rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .body-copy {
+      margin: 0;
+      color: var(--color-navy);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      font-weight: 500;
+      text-align: justify;
+    }
+
+    .subhead {
+      margin: 0 0 7px;
+      color: var(--color-navy);
+      font-size: 0.86rem;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 0;
+    }
+
+    .feature-card {
+      min-width: 0;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 14px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(26, 58, 92, 0.08);
+      background: var(--color-card-bg);
+      box-shadow: 0 8px 18px rgba(26, 58, 92, 0.08);
+    }
+
+    .material-symbols-rounded.feature-symbol {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--color-navy);
+      background: rgba(91, 163, 201, 0.2);
+      font-family: "Material Symbols Rounded";
+      font-size: 22px;
+      font-weight: normal;
+      font-style: normal;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      white-space: nowrap;
+      direction: ltr;
+      font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+      -webkit-font-feature-settings: "liga";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .feature-title {
+      margin: 0 0 5px;
+      color: var(--color-navy);
+      font-size: 0.72rem;
+      line-height: 1.22;
+      font-weight: 800;
+    }
+
+    .feature-copy {
+      margin: 0;
+      color: var(--color-navy);
+      font-size: 0.62rem;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .circuit-lines {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      width: 145px;
+      height: 105px;
+      color: #c8d8e8;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .why-copy {
+      max-width: 340px;
+      margin: 0;
+      color: var(--color-navy);
+      font-size: 0.8rem;
+      line-height: 1.7;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .statement {
+      max-width: 330px;
+      margin: 0;
+      color: var(--color-navy);
+      font-size: 0.85rem;
+      line-height: 1.72;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .cta-box {
+      max-width: 340px;
+      margin: 0;
+      padding: 16px;
+      border-radius: 10px;
+      color: var(--color-cta-text);
+      background: var(--color-cta-bg);
+      border: 1.5px solid var(--color-blue-light);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      font-weight: 800;
+      text-align: center;
+      animation: pulse-border 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse-border {
+      from {
+        box-shadow: 0 0 0 0 rgba(91, 163, 201, 0.1);
+      }
+
+      to {
+        box-shadow: 0 0 0 3px rgba(91, 163, 201, 0.3);
+      }
+    }
+
+    .back-page .page-content {
+      padding: 42px 60px 30px 30px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .back-brand {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-brand .wordmark {
+      font-size: 2rem;
+    }
+
+    .contact-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 126px;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+
+    .contact-list li {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      color: var(--color-navy);
+      font-size: 0.72rem;
+      line-height: 1.25;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--color-navy);
+    }
+
+    .contact-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .qr-frame {
+      justify-self: end;
+      width: 124px;
+      height: 124px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid rgba(26, 58, 92, 0.08);
+      box-shadow: 0 10px 22px rgba(26, 58, 92, 0.12);
+    }
+
+    .page-indicator {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      z-index: 25;
+      color: rgba(26, 58, 92, 0.64);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 50%;
+      color: var(--color-navy);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: transform 180ms ease, background 180ms ease, opacity 180ms ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-arrow:hover {
+      transform: translateY(-50%) scale(1.05);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .nav-arrow:disabled {
+      opacity: 0.32;
+      cursor: default;
+      transform: translateY(-50%);
+    }
+
+    .nav-arrow svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-prev {
+      left: 10px;
+    }
+
+    .nav-next {
+      right: 10px;
+    }
+
+    .dots {
+      position: absolute;
+      left: 50%;
+      bottom: 34px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(-50%);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.36);
+      cursor: pointer;
+      transition: width 180ms ease, border-radius 180ms ease, background 180ms ease;
+    }
+
+    .dot.is-active {
+      width: 28px;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+
+    .animate-item {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .diptico-page.is-active .animate-item {
+      animation: fadeInUp 520ms ease-out forwards;
+      animation-delay: var(--delay, 100ms);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --page-w: 420px;
+        --page-h: 590px;
+      }
+
+      .stage {
+        width: min(100vw, 620px);
+        padding: 44px 66px 72px;
+      }
+
+      .cover-page .page-content {
+        padding: 34px 40px 34px 62px;
+      }
+
+      .internal-one .page-content {
+        padding: 76px 28px 30px 58px;
+        gap: 0;
+      }
+
+      .challenge-block {
+        margin-bottom: 32px;
+      }
+
+      .solution-block {
+        margin-bottom: 22px;
+      }
+
+      .internal-two .page-content {
+        padding: 34px 54px 30px 24px;
+        gap: 15px;
+      }
+
+      .back-page .page-content {
+        padding: 32px 54px 24px 24px;
+      }
+
+      .wordmark {
+        font-size: 1.9rem;
+      }
+
+      .body-copy {
+        font-size: 0.68rem;
+      }
+
+      .feature-card {
+        padding: 11px 10px;
+      }
+
+      .feature-copy {
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --page-w: 90vw;
+        --page-h: calc(90vw * 720 / 520);
+      }
+
+      html,
+      body {
+        overflow: hidden;
+      }
+
+      .stage {
+        width: 100vw;
+        min-height: 100svh;
+        padding: 20px 5vw 96px;
+      }
+
+      .greca-border {
+        width: 20px;
+      }
+
+      .cover-page .page-content {
+        padding: 30px 30px 30px 46px;
+      }
+
+      .internal-one .page-content {
+        padding: 54px 20px 22px 42px;
+        gap: 0;
+      }
+
+      .challenge-block {
+        margin-bottom: 24px;
+      }
+
+      .solution-block {
+        margin-bottom: 18px;
+      }
+
+      .internal-two .page-content {
+        padding: 30px 42px 26px 20px;
+        gap: 14px;
+      }
+
+      .back-page .page-content {
+        padding: 28px 42px 22px 20px;
+      }
+
+      .img-logo-portada {
+        width: 112px;
+      }
+
+      .img-logo-small {
+        width: 74px;
+      }
+
+      .img-logo-back {
+        width: 132px;
+      }
+
+      .img-logo-watermark {
+        width: 260px;
+        right: -80px;
+      }
+
+      .wordmark {
+        font-size: 1.65rem;
+      }
+
+      .brand-subtitle {
+        font-size: 0.62rem;
+      }
+
+      .section-badge {
+        width: 24px;
+        height: 24px;
+        font-size: 0.68rem;
+      }
+
+      .section-title {
+        font-size: 0.84rem;
+      }
+
+      .body-copy {
+        font-size: 0.62rem;
+        line-height: 1.52;
+      }
+
+      .subhead {
+        font-size: 0.74rem;
+      }
+
+      .feature-grid {
+        gap: 6px;
+      }
+
+      .feature-card {
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+        padding: 9px;
+      }
+
+      .material-symbols-rounded.feature-symbol {
+        width: 24px;
+        height: 24px;
+        font-size: 18px;
+      }
+
+      .img-icon-chart,
+      .img-icon-chip {
+        width: 24px;
+        height: 24px;
+      }
+
+      .feature-title {
+        font-size: 0.62rem;
+      }
+
+      .feature-copy {
+        font-size: 0.5rem;
+      }
+
+      .why-copy,
+      .statement,
+      .cta-box {
+        font-size: 0.7rem;
+      }
+
+      .contact-wrap {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        justify-items: start;
+      }
+
+      .qr-frame {
+        justify-self: end;
+        width: 104px;
+        height: 104px;
+      }
+
+      .img-qr {
+        width: 92px;
+        height: 92px;
+      }
+
+      .nav-arrow {
+        top: auto;
+        bottom: 42px;
+        width: 42px;
+        height: 42px;
+        transform: none;
+      }
+
+      .nav-arrow:hover,
+      .nav-arrow:disabled {
+        transform: none;
+      }
+
+      .nav-prev {
+        left: calc(50% - 92px);
+      }
+
+      .nav-next {
+        right: calc(50% - 92px);
+      }
+
+      .dots {
+        bottom: 18px;
+      }
+    }
+
+    @media (max-height: 720px) and (min-width: 601px) {
+      :root {
+        --page-w: 445px;
+        --page-h: 616px;
+      }
+
+      .stage {
+        padding-top: 28px;
+        padding-bottom: 68px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="stage" aria-label="Díptico digital CLARITECH">
+    <section class="diptico" id="diptico" aria-live="polite">
+      <article class="diptico-page cover-page is-active" aria-label="Página 1, portada">
+        <img src="PaletaFriaDiosa-removebg.png" alt="Imagen de fondo portada"
+          class="configurable-img page-bg img-bg-portada">
+        <div class="greca-border left" data-greca></div>
+        <div class="page-content">
+          <div class="brand-stack">
+            <img src="PaletaFriaDiosa-removebg.png" alt="Logo CLARITECH"
+              class="configurable-img img-logo-portada animate-item" style="--delay: 100ms">
+            <h1 class="wordmark animate-item" style="--delay: 180ms"><span class="clari">CLARI</span><span
+                class="tech">TECH</span></h1>
+            <p class="brand-subtitle animate-item" style="--delay: 260ms">Tecnología del Agua</p>
+            <div class="decor-line animate-item" style="--delay: 340ms" aria-hidden="true"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="diptico-page internal-one" aria-label="Página 2, reto y solución">
+        <img src="PaletaFriaDiosa-removebg.png" alt="Fondo de presa o planta hídrica"
+          class="configurable-img page-bg img-bg-slide3">
+        <div class="greca-border left" data-greca></div>
+        <div class="page-content">
+          <section class="challenge-block animate-item" style="--delay: 100ms">
+            <header class="section-heading">
+              <span class="section-badge">1</span>
+              <h2 class="section-title">Reto</h2>
+            </header>
+            <p class="body-copy">Las operaciones hídricas enfrentan presión constante, variabilidad climática,
+              infraestructura dispersa, datos fragmentados y decisiones reactivas. Esto genera ineficiencias, mayores
+              costos y riesgos para la calidad del agua y la continuidad del servicio.</p>
+          </section>
+
+          <section class="solution-block animate-item" style="--delay: 220ms">
+            <header class="section-heading">
+              <span class="section-badge">2</span>
+              <h2 class="section-title">Nuestra solución</h2>
+            </header>
+            <h3 class="subhead">Datos inteligentes, decisiones en tiempo real.</h3>
+            <p class="body-copy">Claritech integra sensores inteligentes, inteligencia artificial y edge computing para
+              transformar datos operativos en decisiones en tiempo real.</p>
+          </section>
+
+          <div class="feature-grid">
+            <article class="feature-card animate-item" style="--delay: 400ms">
+              <span class="material-symbols-rounded feature-symbol" aria-hidden="true">monitoring</span>
+              <div>
+                <h3 class="feature-title">Optimización operativa</h3>
+                <p class="feature-copy">Detecta patrones, predice eventos y recomienda acciones.</p>
+              </div>
+            </article>
+            <article class="feature-card animate-item" style="--delay: 480ms">
+              <span class="material-symbols-rounded feature-symbol" aria-hidden="true">memory</span>
+              <div>
+                <h3 class="feature-title">Procesamiento local</h3>
+                <p class="feature-copy">Analiza en borde de la red, menor latencia y mayor independencia.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </article>
+
+      <article class="diptico-page internal-two" aria-label="Página 3, por qué elegirnos">
+        <img src="PaletaFriaDiosa-removebg.png" alt="Fondo hídrico sutil"
+          class="configurable-img page-bg img-bg-slide4">
+        <div class="greca-border right" data-greca></div>
+        <svg class="circuit-lines" viewBox="0 0 145 105" aria-hidden="true">
+          <path d="M8 18h34v30h32v28h46" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <path d="M22 82h28V62h36V32h36" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <circle cx="8" cy="18" r="4" fill="currentColor"></circle>
+          <circle cx="120" cy="76" r="4" fill="currentColor"></circle>
+          <circle cx="122" cy="32" r="4" fill="currentColor"></circle>
+        </svg>
+        <div class="page-content">
+          <header class="section-heading animate-item" style="--delay: 100ms">
+            <span class="section-badge">3</span>
+            <h2 class="section-title">¿Por qué elegirnos?</h2>
+          </header>
+          <p class="why-copy animate-item" style="--delay: 180ms">En Claritech combinamos tecnología avanzada con
+            conocimiento del sector hídrico para ofrecer soluciones confiables, escalables y adaptadas a tus
+            necesidades.</p>
+          <img src="PaletaFriaDiosa-removebg.png" alt="Logo CLARITECH pequeño"
+            class="configurable-img img-logo-small animate-item" style="--delay: 260ms">
+          <p class="statement animate-item" style="--delay: 340ms">Transformemos juntos tus operaciones hídricas con
+            datos inteligentes y tecnología que genera valor.</p>
+          <p class="cta-box animate-item" style="--delay: 420ms">Estamos listos para ayudarte a tomar mejores
+            decisiones, hoy y siempre.</p>
+        </div>
+      </article>
+
+      <article class="diptico-page back-page" aria-label="Página 4, contacto">
+        <img src="PaletaFriaDiosa-removebg.png" alt="Marca de agua CLARITECH"
+          class="configurable-img img-logo-watermark">
+        <div class="greca-border right" data-greca></div>
+        <div class="page-content">
+          <div class="back-brand">
+            <img src="PaletaFriaDiosa-removebg.png" alt="Logo CLARITECH contraportada"
+              class="configurable-img img-logo-back animate-item" style="--delay: 100ms">
+            <h2 class="wordmark animate-item" style="--delay: 180ms"><span class="clari">CLARI</span><span
+                class="tech">TECH</span></h2>
+            <p class="brand-subtitle animate-item" style="--delay: 260ms">Tecnología del Agua</p>
+          </div>
+
+          <div class="contact-wrap">
+            <ul class="contact-list animate-item" style="--delay: 340ms" aria-label="Datos de contacto">
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 21s7-5.6 7-12a7 7 0 0 0-14 0c0 6.4 7 12 7 12z"></path>
+                    <circle cx="12" cy="9" r="2.2"></circle>
+                  </svg>
+                </span>
+                <span>Tampico, Tamaulipas</span>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path
+                      d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9S14.4 18.4 12 21M12 3C9.6 5.6 8.4 8.6 8.4 12s1.2 6.4 3.6 9">
+                    </path>
+                  </svg>
+                </span>
+                <span>www.claritech.com</span>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="M4 7l8 6 8-6"></path>
+                  </svg>
+                </span>
+                <span>claritech@gmail.com</span>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 7h16v11H4z"></path>
+                    <path d="M8 7V5h8v2M4 10h16M8 14h8"></path>
+                  </svg>
+                </span>
+                <span>claritech@gmail.com</span>
+              </li>
+            </ul>
+            <div class="qr-frame animate-item" style="--delay: 440ms">
+              <img src="QRWeb.png" alt="Código QR CLARITECH" class="configurable-img img-qr">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="page-indicator" id="pageIndicator">1 / 5</div>
+    </section>
+
+    <button class="nav-arrow nav-prev" id="prevBtn" type="button" aria-label="Página anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+    <button class="nav-arrow nav-next" id="nextBtn" type="button" aria-label="Página siguiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 6l6 6-6 6"></path>
+      </svg>
+    </button>
+    <nav class="dots" id="dots" aria-label="Navegación del díptico"></nav>
+  </main>
+
+  <template id="greca-template">
+    <svg class="greca-svg" viewBox="0 0 30 720" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="grecaPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M2 2H18V18H6V10H14V6H2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter">
+          </path>
+        </pattern>
+      </defs>
+      <rect width="30" height="720" fill="rgba(240,244,248,0.70)"></rect>
+      <rect x="0" y="0" width="30" height="720" fill="url(#grecaPattern)"></rect>
+      <path d="M1 0V720M29 0V720" stroke="currentColor" stroke-width="1" opacity="0.45"></path>
+    </svg>
+  </template>
+
+  <script>
+    // Inyecta la greca SVG repetible en cada borde o tira del díptico.
+    const grecaTemplate = document.getElementById("greca-template");
+    document.querySelectorAll("[data-greca]").forEach((slot) => {
+      slot.appendChild(grecaTemplate.content.firstElementChild.cloneNode(true));
+    });
+
+    // Navegación página por página: flechas, dots, teclado y swipe táctil.
+    const pages = Array.from(document.querySelectorAll(".diptico-page"));
+    const diptico = document.getElementById("diptico");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dots = document.getElementById("dots");
+    const pageIndicator = document.getElementById("pageIndicator");
+    let current = 0;
+    let isAnimating = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    // Oculta placeholders sin ruta válida para que no aparezcan íconos rotos.
+    document.querySelectorAll(".configurable-img").forEach((img) => {
+      img.addEventListener("error", () => img.classList.add("is-missing"), { once: true });
+      img.addEventListener("load", () => img.classList.remove("is-missing"), { once: true });
+      if (img.complete && img.naturalWidth === 0) img.classList.add("is-missing");
+    });
+
+    function buildDots() {
+      pages.forEach((page, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot";
+        dot.setAttribute("aria-label", `Ir a página ${index + 1}`);
+        dot.addEventListener("click", () => goToPage(index));
+        dots.appendChild(dot);
+      });
+    }
+
+    function updateUi() {
+      pageIndicator.textContent = `${current + 1} / ${pages.length}`;
+      prevBtn.disabled = current === 0 || isAnimating;
+      nextBtn.disabled = current === pages.length - 1 || isAnimating;
+      Array.from(dots.children).forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === current);
+        dot.setAttribute("aria-current", index === current ? "page" : "false");
+      });
+    }
+
+    function restartPageAnimation(page) {
+      page.querySelectorAll(".animate-item").forEach((item) => {
+        item.style.animation = "none";
+        void item.offsetWidth;
+        item.style.animation = "";
+      });
+    }
+
+    function goToPage(target) {
+      if (isAnimating || target < 0 || target >= pages.length || target === current) return;
+      isAnimating = true;
+      const direction = target > current ? "next" : "prev";
+      const outgoing = pages[current];
+      const incoming = pages[target];
+
+      outgoing.classList.add(direction === "next" ? "leave-next" : "leave-prev");
+      incoming.classList.add(direction === "next" ? "enter-next" : "enter-prev");
+      incoming.classList.add("is-active");
+      void incoming.offsetWidth;
+      incoming.classList.remove("enter-next", "enter-prev");
+
+      window.setTimeout(() => {
+        outgoing.classList.remove("is-active", "leave-next", "leave-prev");
+        current = target;
+        restartPageAnimation(incoming);
+        isAnimating = false;
+        updateUi();
+      }, 360);
+      updateUi();
+    }
+
+    prevBtn.addEventListener("click", () => goToPage(current - 1));
+    nextBtn.addEventListener("click", () => goToPage(current + 1));
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") goToPage(current - 1);
+      if (event.key === "ArrowRight") goToPage(current + 1);
+    });
+
+    diptico.addEventListener("touchstart", (event) => {
+      const touch = event.changedTouches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    }, { passive: true });
+
+    diptico.addEventListener("touchend", (event) => {
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      goToPage(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    buildDots();
+    restartPageAnimation(pages[current]);
+    updateUi();
+  </script>
+</body>
+
+</html>
